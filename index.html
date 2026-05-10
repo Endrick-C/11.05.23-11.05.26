@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>11/05/23 - 11/05/26</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Georgia', serif;
+    }
+
+    body {
+      background: linear-gradient(180deg, #090909, #111);
+      color: #f2f2f2;
+      overflow-x: hidden;
+      overflow-y: auto;
+      min-height: 100vh;
+      padding: 30px 0;
+    }
+
+    .container {
+      margin: 0 auto;
+      width: 90%;
+      max-width: 850px;
+      background: rgba(20,20,20,0.95);
+      border: 1px solid #333;
+      border-radius: 25px;
+      padding: 30px;
+      text-align: center;
+      box-shadow: 0 0 30px rgba(0,0,0,0.7);
+      animation: fadeIn 1s ease;
+      position: relative;
+    }
+
+    .phase {
+      display: none;
+      animation: fade 1s ease;
+    }
+
+    .phase.active {
+      display: block;
+    }
+
+    img {
+      width: 100%;
+      max-height: 420px;
+      object-fit: cover;
+      border-radius: 20px;
+      border: 2px solid #444;
+      margin-bottom: 25px;
+      filter: brightness(0.95);
+    }
+
+    .text {
+      font-size: 1.2rem;
+      line-height: 1.8;
+      color: #ddd;
+      margin-bottom: 30px;
+      white-space: pre-line;
+    }
+
+    button {
+      padding: 14px 28px;
+      border: none;
+      border-radius: 12px;
+      background: #1f1f1f;
+      color: white;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: 0.3s;
+      border: 1px solid #555;
+    }
+
+    button:hover {
+      background: #2e2e2e;
+      transform: scale(1.05);
+    }
+
+    .counter {
+      position: absolute;
+      top: 18px;
+      right: 25px;
+      color: #777;
+      font-size: 0.9rem;
+    }
+
+    .final {
+      font-size: 1.5rem;
+      color: #fff;
+    }
+
+    @keyframes fade {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+      }
+      to {
+        opacity: 1;
+      }
+    }
+
+    .hearts {
+      position: fixed;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .heart {
+      position: absolute;
+      color: rgba(255,255,255,0.08);
+      animation: float 10s linear infinite;
+      font-size: 20px;
+    }
+
+    @keyframes float {
+      from {
+        transform: translateY(100vh);
+        opacity: 0;
+      }
+      20% {
+        opacity: 1;
+      }
+      to {
+        transform: translateY(-120vh);
+        opacity: 0;
+      }
+    }
+
+    @media (max-width: 700px) {
+      .text {
+        font-size: 1rem;
+      }
+
+      .container {
+        padding: 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="hearts"></div>
+
+  <div class="container">
+    <div class="counter" id="counter">Fase 1/5</div>
+
+    <div class="phase active">
+      <img src="1502261.jpg" alt="15/02/26">
+      <div class="text">
+Pedaços de mim espalhados pelo chão,
+e mesmo assim, ainda procuram teu nome.
+Olhos que mentem, almas impuras,
+mas foi no teu toque que aprendi a me perder.
+
+Você me afoga em lembranças, em dores imperdoáveis, mas uma delas sempre beija a minha pele em silêncio.
+Agora, mesmo depois de toda a água, mesmo estilhaçada, ainda estou correndo e buscando você em cada vestígio da minha mente, em cada parágrafo do meu cérebro.
+      </div>
+      <button onclick="nextPhase()">Continuar</button>
+    </div>
+
+    <div class="phase">
+      <img src="150226.jpg" alt="15/02/26">
+      <div class="text">
+Eu nunca quero te perder.
+Eu não posso viver sem minha alma,
+eu não vou viver sem a minha vida.
+      </div>
+      <button onclick="nextPhase()">Continuar</button>
+    </div>
+
+    <div class="phase">
+      <img src="200326.jpg" alt="20/03/26">
+      <div class="text">
+Seus olhos são como um céu no outono, profundos e melancólicos.
+Vejo mais que um azul intenso quando os encaro,
+consigo ver a tristeza da vida em teor melancólico.
+
+Constantemente me sinto atormentada,
+não controlo minha própria cabeça,
+me sinto vazia,
+mas nunca quando os vejo.
+São como um refúgio,
+um lar secreto em que só eu posso me mover.
+      </div>
+      <button onclick="nextPhase()">Continuar</button>
+    </div>
+
+    <div class="phase">
+      <img src="090225.jpg" alt="09/02/25">
+      <div class="text">
+Na noite escura, encontro-te,
+Minha sombra, minha luz.
+Seu olhar é um abismo profundo,
+Que me puxa para o desconhecido e eu adoro ele.
+      </div>
+      <button onclick="nextPhase()">Continuar</button>
+    </div>
+
+    <div class="phase">
+      <img src="150725.jpg" alt="15/07/25">
+      <div class="text final">
+Estou perdida, mas me sinto livre para criar meu próprio destino e certamente te quero ao meu lado para sempre.
+
+Eu sou uma pessoa medrosa, melancólica, covarde.
+O desconhecido é o meu bicho papão e mesmo assim anseio por ele.
+Estou pronta para abraçá-lo, transformá-lo em matéria e seguir em frente sem remoer o passado.
+
+Somos tão melancólicas que fazemos parte das obras do Tim Burton.
+Somos musas dele, mesmo sentindo inveja,
+pois acho que você deveria ser só minha.
+      </div>
+      <button onclick="restart()">Ver novamente</button>
+    </div>
+  </div>
+
+  <script>
+    const phases = document.querySelectorAll('.phase');
+    const counter = document.getElementById('counter');
+    let current = 0;
+
+    function nextPhase() {
+      phases[current].classList.remove('active');
+      current++;
+
+      if (current >= phases.length) {
+        current = phases.length - 1;
+      }
+
+      phases[current].classList.add('active');
+      counter.innerText = `Fase ${current + 1}/${phases.length}`;
+    }
+
+    function restart() {
+      phases[current].classList.remove('active');
+      current = 0;
+      phases[current].classList.add('active');
+      counter.innerText = `Fase 1/${phases.length}`;
+    }
+
+    const heartsContainer = document.querySelector('.hearts');
+
+    function createHeart() {
+      const heart = document.createElement('div');
+      heart.classList.add('heart');
+      heart.innerHTML = '🖤';
+      heart.style.left = Math.random() * 100 + 'vw';
+      heart.style.animationDuration = 5 + Math.random() * 5 + 's';
+      heart.style.fontSize = 10 + Math.random() * 25 + 'px';
+      heartsContainer.appendChild(heart);
+
+      setTimeout(() => {
+        heart.remove();
+      }, 10000);
+    }
+
+    setInterval(createHeart, 500);
+  </script>
+
+</body>
+</html>
